@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Recommendation - Career AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">🎯 Career AI</div>
+            <div class="navbar-menu">
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('profile') }}">Profile</a>
+                <a href="{{ url_for('skills') }}">Skills</a>
+                <a href="{{ url_for('career_recommendation') }}">Get Recommendation</a>
+            </div>
+            <div class="navbar-user">
+                <div class="user-avatar">{{ session.user_name[0].upper() if session.user_name else 'U' }}</div>
+                <span>{{ session.user_name or 'User' }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-danger" style="padding: 8px 16px; font-size: 14px;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="margin: 30px 0 10px; font-size: 32px;">Career Recommendation 💼</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 30px;">Answer a few questions to get personalized career recommendations</p>
+
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="card">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div style="font-size: 64px; margin-bottom: 16px;">🎯</div>
+                    <h2 style="color: var(--primary-color); margin-bottom: 8px;">Discover Your Ideal Career Path</h2>
+                    <p style="color: var(--text-secondary);">Our AI will analyze your skills and interests to suggest the best career options</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('career_recommendation') }}">
+                    <div class="form-group">
+                        <label for="skill">What is your primary skill?</label>
+                        <select id="skill" name="skill" class="form-control" required>
+                            <option value="">Select your primary skill</option>
+                            <option value="Python">Python Programming</option>
+                            <option value="Java">Java Development</option>
+                            <option value="Design">Design & Creativity</option>
+                            <option value="Business">Business & Strategy</option>
+                            <option value="Data Analysis">Data Analysis</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Management">Management</option>
+                            <option value="Communication">Communication</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">
+                            💡 Choose the skill you're most confident in or want to build your career around
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interest">What are you most interested in?</label>
+                        <select id="interest" name="interest" class="form-control" required>
+                            <option value="">Select your primary interest</option>
+                            <option value="AI">Artificial Intelligence & Machine Learning</option>
+                            <option value="Software">Software Development & Engineering</option>
+                            <option value="Creativity">Creative Work & Design</option>
+                            <option value="Communication">Communication & Marketing</option>
+                            <option value="Technology">Technology & Innovation</option>
+                            <option value="Business">Business & Entrepreneurship</option>
+                            <option value="Research">Research & Analysis</option>
+                            <option value="Leadership">Leadership & Management</option>
+                            <option value="Education">Education & Teaching</option>
+                            <option value="Healthcare">Healthcare & Medicine</option>
+                        </select>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">
+                            💡 Pick the field that excites you the most and aligns with your career goals
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 16px; margin-top: 24px;">
+                        Get My Career Recommendation 🚀
+                    </button>
+                </form>
+            </div>
+
+            <!-- Info Section -->
+            <div class="card" style="margin-top: 30px; background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(6, 182, 212, 0.1));">
+                <h3 style="color: var(--primary-color); margin-bottom: 16px; font-size: 18px;">How It Works</h3>
+                <div style="display: grid; gap: 16px;">
+                    <div style="display: flex; gap: 12px;">
+                        <div style="font-size: 24px;">1️⃣</div>
+                        <div>
+                            <strong>Select Your Skills</strong>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">Choose your strongest skill from the list</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <div style="font-size: 24px;">2️⃣</div>
+                        <div>
+                            <strong>Pick Your Interest</strong>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">Select what you're most passionate about</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <div style="font-size: 24px;">3️⃣</div>
+                        <div>
+                            <strong>Get Recommendations</strong>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">Our AI analyzes your input and suggests ideal career paths</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-hide flash messages
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.animation = 'slideInRight 0.3s ease reverse';
+                setTimeout(() => alert.remove(), 300);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

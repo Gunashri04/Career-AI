@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Career Recommendation - Career AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-container">
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">🎯 Career AI</div>
+            <div class="navbar-menu">
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('profile') }}">Profile</a>
+                <a href="{{ url_for('skills') }}">Skills</a>
+                <a href="{{ url_for('career_recommendation') }}">Get Recommendation</a>
+            </div>
+            <div class="navbar-user">
+                <div class="user-avatar">{{ session.user_name[0].upper() if session.user_name else 'U' }}</div>
+                <span>{{ session.user_name or 'User' }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-danger" style="padding: 8px 16px; font-size: 14px;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="result-container">
+        <div class="result-card">
+            <div class="result-icon">🎉</div>
+            <h2 style="color: var(--text-secondary); font-weight: 500; margin-bottom: 16px;">Your Recommended Career Path</h2>
+            <div class="result-career">{{ career }}</div>
+            
+            <div class="result-details">
+                <h3 style="color: var(--primary-color); margin-bottom: 16px; font-size: 18px;">Based on Your Profile:</h3>
+                <p><strong>Primary Skill:</strong> {{ skill }}</p>
+                <p><strong>Interest Area:</strong> {{ interest }}</p>
+            </div>
+
+            <div style="background: rgba(79, 70, 229, 0.05); padding: 20px; border-radius: 12px; margin: 24px 0; text-align: left;">
+                <h3 style="color: var(--primary-color); margin-bottom: 12px; font-size: 16px;">💡 About This Career</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6; font-size: 14px;">
+                    {% if 'Data Scientist' in career %}
+                        Data Scientists analyze complex data to help organizations make better decisions. They use statistical analysis, machine learning, and programming skills to extract insights from data. This role combines technical expertise with business acumen.
+                    {% elif 'Software Developer' in career %}
+                        Software Developers design, create, and maintain software applications. They work with various programming languages and frameworks to build solutions that solve real-world problems. This career offers excellent growth opportunities in the tech industry.
+                    {% elif 'UI UX Designer' in career %}
+                        UI/UX Designers create user-friendly and visually appealing digital experiences. They focus on understanding user needs and translating them into intuitive interfaces. This role combines creativity with user psychology and technical understanding.
+                    {% elif 'Marketing Manager' in career %}
+                        Marketing Managers develop and execute strategies to promote products or services. They analyze market trends, manage campaigns, and work with creative teams to build brand awareness. This role requires strong communication and strategic thinking skills.
+                    {% elif 'Data Analyst' in career %}
+                        Data Analysts interpret data and turn it into information that can offer ways to improve a business. They gather data from various sources, analyze trends, and present findings to stakeholders. This role is crucial for data-driven decision making.
+                    {% else %}
+                        This career path aligns with your skills and interests. Continue developing your expertise and exploring opportunities in this field to advance your professional journey.
+                    {% endif %}
+                </p>
+            </div>
+
+            <div style="background: rgba(16, 185, 129, 0.05); padding: 20px; border-radius: 12px; margin: 24px 0; text-align: left;">
+                <h3 style="color: var(--success-color); margin-bottom: 12px; font-size: 16px;">🚀 Next Steps</h3>
+                <ul style="color: var(--text-secondary); line-height: 1.8; font-size: 14px; margin-left: 20px;">
+                    <li>Research more about this career path and required qualifications</li>
+                    <li>Update your skills to match industry requirements</li>
+                    <li>Connect with professionals in this field</li>
+                    <li>Consider relevant certifications or courses</li>
+                    <li>Start building a portfolio or gaining relevant experience</li>
+                </ul>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap;">
+                <a href="{{ url_for('career_recommendation') }}" class="btn btn-primary" style="flex: 1; min-width: 200px;">
+                    Get Another Recommendation
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="flex: 1; min-width: 200px;">
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Celebration animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const resultCard = document.querySelector('.result-card');
+            resultCard.style.animation = 'slideUp 0.6s ease';
+            
+            // Add confetti effect (simple version)
+            for (let i = 0; i < 20; i++) {
+                createConfetti();
+            }
+        });
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.background = ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b'][Math.floor(Math.random() * 4)];
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-10px';
+            confetti.style.opacity = '1';
+            confetti.style.borderRadius = '50%';
+            confetti.style.pointerEvents = 'none';
+            confetti.style.zIndex = '9999';
+            
+            document.body.appendChild(confetti);
+            
+            const fall = confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(${window.innerHeight + 10}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            });
+            
+            fall.onfinish = () => confetti.remove();
+        }
+    </script>
+</body>
+</html>
